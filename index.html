@@ -12,13 +12,14 @@
   <!-- Google Fonts: Exo 2 & Barlow für den markanten, dynamischen Kursiv-Look -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,600;0,700;1,700;1,800&family=Exo+2:ital,wght@1,700;1,800;1,900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,700;1,800&family=Exo+2:ital,wght@1,700;1,800;1,900&display=swap" rel="stylesheet">
 
   <style>
     :root {
       --bg-navy: #041526;
       --bg-navy-deep: #020D18;
-      --accent-orange: #F24E1E;
+      --accent-red: #E61919;
+      --accent-red-deep: #9A1118;
       --accent-ice: #7CC4F2;
       --card-bg: rgba(9, 34, 56, 0.72);
       --card-border: rgba(124, 196, 242, 0.18);
@@ -64,36 +65,14 @@
       text-transform: uppercase;
     }
 
-    /* Sanfte Wellen-Animation im Hintergrund */
-    @keyframes waveFloatSlow {
-      0%, 100% {
-        transform: translateY(0px) scale(1.01);
-      }
-      50% {
-        transform: translateY(-8px) scale(1.025);
-      }
+    /* Animiertes Hintergrund-Canvas */
+    #trialityWaveCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
     }
 
-    @keyframes waveFloatReverse {
-      0%, 100% {
-        transform: translateY(0px) scale(1.02);
-      }
-      50% {
-        transform: translateY(8px) scale(1.005);
-      }
-    }
-
-    .wave-top {
-      animation: waveFloatSlow 14s ease-in-out infinite;
-      transform-origin: center top;
-    }
-
-    .wave-bottom {
-      animation: waveFloatReverse 16s ease-in-out infinite;
-      transform-origin: center bottom;
-    }
-
-    /* Glassmorphism Plattform-Buttons im Plink-Stil */
+    /* Glassmorphism Plattform-Buttons im Plink-Stil mit NineSub9-Rot Akzent */
     .platform-btn {
       background: var(--card-bg);
       backdrop-filter: blur(14px);
@@ -106,8 +85,8 @@
     .platform-btn:hover {
       transform: translateY(-2px) scale(1.01);
       background: rgba(13, 47, 77, 0.88);
-      border-color: rgba(242, 78, 30, 0.6);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4), 0 0 18px rgba(242, 78, 30, 0.18);
+      border-color: rgba(230, 25, 25, 0.65);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4), 0 0 18px rgba(230, 25, 25, 0.22);
     }
 
     .platform-btn:active {
@@ -121,8 +100,8 @@
     }
 
     .platform-btn:hover .arrow-pill {
-      background: var(--accent-orange);
-      border-color: var(--accent-orange);
+      background: var(--accent-red);
+      border-color: var(--accent-red);
       color: #ffffff;
     }
 
@@ -143,9 +122,69 @@
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38), 0 0 16px rgba(124, 196, 242, 0.14);
     }
 
-    .team-card.team-orange:hover {
-      border-color: rgba(242, 78, 30, 0.55);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38), 0 0 16px rgba(242, 78, 30, 0.16);
+    .team-card.team-red:hover {
+      border-color: rgba(230, 25, 25, 0.6);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38), 0 0 16px rgba(230, 25, 25, 0.2);
+    }
+
+    /* Freigestellte Host-Porträts */
+    .host-cutout-wrap {
+      position: relative;
+      width: 100%;
+      height: 156px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      overflow: hidden;
+      border-radius: 1rem;
+      background: radial-gradient(circle at 50% 35%, rgba(124, 196, 242, 0.16) 0%, rgba(4, 21, 38, 0.38) 75%, rgba(2, 13, 24, 0.85) 100%);
+    }
+
+    .host-cutout-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center bottom;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.45));
+      -webkit-mask-image: linear-gradient(to bottom, #000 88%, rgba(0, 0, 0, 0) 100%);
+      mask-image: linear-gradient(to bottom, #000 88%, rgba(0, 0, 0, 0) 100%);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Falls die Datei lokal über file:// geöffnet wird (ohne Webserver), sorgt blend-mode zusätzlich dafür,
+       dass eventuelle weiße Ränder sauber auf dem dunklen Hintergrund verschwinden */
+    .host-cutout-img.is-local-fallback {
+      mix-blend-mode: lighten;
+      object-fit: cover;
+      object-position: 50% 38%;
+    }
+
+    .host-cutout-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center bottom;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.45));
+      -webkit-mask-image: linear-gradient(to bottom, #000 86%, rgba(0, 0, 0, 0) 100%);
+      mask-image: linear-gradient(to bottom, #000 86%, rgba(0, 0, 0, 0) 100%);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .host-portrait-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.45));
+      -webkit-mask-image: linear-gradient(to bottom, #000 86%, rgba(0, 0, 0, 0) 100%);
+      mask-image: linear-gradient(to bottom, #000 86%, rgba(0, 0, 0, 0) 100%);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .host-card:hover .host-cutout-img,
+    .host-card:hover .host-portrait-fallback {
+      transform: translateY(-3px) scale(1.04);
     }
 
     /* Einblend-Animation beim Laden */
@@ -166,55 +205,11 @@
     }
   </style>
 </head>
-<body class="relative flex flex-col items-center justify-between min-h-screen px-4 py-8 sm:py-12 selection:bg-[#FF4D00] selection:text-white">
+<body class="relative flex flex-col items-center justify-between min-h-screen px-4 py-8 sm:py-12 selection:bg-[#E61919] selection:text-white">
 
-  <!-- HINTERGRUND: Organische Wellenlinien (exakt im neuen TRIALITY-Look) -->
+  <!-- HINTERGRUND: Flüssig animiertes HTML5-Canvas mit eisblauen (#84C5F8) und NineSub9-roten (#E61919) Wellenlinien -->
   <div class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
-    <!-- Obere Wellen -->
-    <svg class="wave-top absolute -top-6 left-0 w-full h-[46vh] min-h-[280px] opacity-90" viewBox="0 0 1200 500" preserveAspectRatio="none" fill="none">
-      <defs>
-        <linearGradient id="iceGradTop" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#84C5F8" stop-opacity="0.2" />
-          <stop offset="45%" stop-color="#84C5F8" stop-opacity="0.85" />
-          <stop offset="100%" stop-color="#84C5F8" stop-opacity="0.3" />
-        </linearGradient>
-        <linearGradient id="orangeGradTop" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#FF4D00" stop-opacity="0.35" />
-          <stop offset="50%" stop-color="#FF4D00" stop-opacity="0.95" />
-          <stop offset="100%" stop-color="#FF6E2E" stop-opacity="0.4" />
-        </linearGradient>
-      </defs>
-      <!-- Eisblaue Konturlinien -->
-      <path d="M-80,140 C120,40 280,240 480,120 C680,0 860,160 1280,40" stroke="url(#iceGradTop)" stroke-width="2" />
-      <path d="M-60,260 C160,120 340,340 560,210 C780,80 960,260 1260,150" stroke="url(#iceGradTop)" stroke-width="1.6" />
-      <path d="M-40,380 C180,240 420,420 680,280 C920,150 1080,310 1280,220" stroke="url(#iceGradTop)" stroke-width="1.2" opacity="0.7" />
-      <!-- Markante orangefarbene Konturlinien -->
-      <path d="M-80,340 C140,290 220,120 440,180 C660,240 720,40 980,90 C1140,120 1200,190 1280,160" stroke="url(#orangeGradTop)" stroke-width="3.2" stroke-linecap="round" />
-      <path d="M220,420 C380,310 540,430 760,310 C960,200 1080,290 1280,240" stroke="url(#orangeGradTop)" stroke-width="2.4" stroke-linecap="round" />
-    </svg>
-
-    <!-- Untere Wellen -->
-    <svg class="wave-bottom absolute -bottom-6 left-0 w-full h-[46vh] min-h-[280px] opacity-90" viewBox="0 0 1200 500" preserveAspectRatio="none" fill="none">
-      <defs>
-        <linearGradient id="iceGradBottom" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#84C5F8" stop-opacity="0.3" />
-          <stop offset="55%" stop-color="#84C5F8" stop-opacity="0.85" />
-          <stop offset="100%" stop-color="#84C5F8" stop-opacity="0.2" />
-        </linearGradient>
-        <linearGradient id="orangeGradBottom" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#FF6E2E" stop-opacity="0.45" />
-          <stop offset="50%" stop-color="#FF4D00" stop-opacity="0.95" />
-          <stop offset="100%" stop-color="#FF4D00" stop-opacity="0.3" />
-        </linearGradient>
-      </defs>
-      <!-- Eisblaue Konturlinien -->
-      <path d="M-80,180 C160,80 340,280 580,160 C820,40 1020,220 1280,110" stroke="url(#iceGradBottom)" stroke-width="1.6" />
-      <path d="M-60,330 C180,210 380,390 640,260 C900,130 1080,310 1280,220" stroke="url(#iceGradBottom)" stroke-width="2" />
-      <path d="M-40,460 C220,370 460,490 740,380 C980,280 1120,410 1280,350" stroke="url(#iceGradBottom)" stroke-width="2.2" />
-      <!-- Markante orangefarbene Konturlinien -->
-      <path d="M-80,260 C120,160 280,360 520,230 C760,100 940,270 1280,140" stroke="url(#orangeGradBottom)" stroke-width="3.2" stroke-linecap="round" />
-      <path d="M-60,420 C160,330 340,450 600,340 C860,230 1040,360 1280,290" stroke="url(#orangeGradBottom)" stroke-width="2.6" stroke-linecap="round" />
-    </svg>
+    <canvas id="trialityWaveCanvas"></canvas>
   </div>
 
   <!-- HAUPTCONTAINER -->
@@ -223,7 +218,7 @@
     <!-- BRANDING-HEADER: TRIALITY -->
     <header class="w-full text-center mb-8 sm:mb-10 animate-in" style="animation-delay: 0.05s;">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#092238]/80 border border-[#7CC4F2]/25 text-[11px] font-semibold tracking-[0.2em] uppercase text-[#7CC4F2] mb-4 shadow-sm">
-        <span class="w-1.5 h-1.5 rounded-full bg-[#F24E1E] animate-pulse"></span>
+        <span class="w-1.5 h-1.5 rounded-full bg-[#E61919] animate-pulse"></span>
         <span>Podcast Auswahl</span>
       </div>
 
@@ -260,13 +255,13 @@
       </div>
 
       <div class="grid grid-cols-1 min-[380px]:grid-cols-2 gap-3">
-        <!-- Team Card 1: Exaktes NINE SUB 9 Logo (nach neuer Bildvorlage) -->
+        <!-- Team Card 1: Exaktes NINE SUB 9 Logo (mit #E61919 / #9A1118) -->
         <a
           href="https://ninesub9.de"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Zur Webseite von NineSub9"
-          class="team-card team-orange group flex items-center justify-center px-4 py-4 rounded-2xl no-underline min-h-[76px]"
+          class="team-card team-red group flex items-center justify-center px-4 py-4 rounded-2xl no-underline min-h-[76px]"
         >
           <svg class="w-full max-w-[186px] h-10 transition-transform duration-200 group-hover:scale-[1.03]" viewBox="0 0 385 68" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="NineSub9 Logo">
             <defs>
@@ -282,7 +277,7 @@
               </linearGradient>
             </defs>
 
-            <!-- Original NineSub9 Emblem (exakt nach Vorlage) -->
+            <!-- Original NineSub9 Emblem -->
             <g>
               <path
                 d="M52 14H31C20.5 14 13 21 13 30.5C13 40 20.5 46.5 31 46.5H36.5"
@@ -402,6 +397,85 @@
       </div>
     </section>
 
+    <!-- EURE HOSTS & PODCAST-BESCHREIBUNG -->
+    <section class="w-full mt-9 pt-7 border-t border-[#7CC4F2]/15 animate-in text-center" style="animation-delay: 0.62s;" aria-label="Eure Hosts">
+      <div class="flex items-center justify-center gap-3 mb-5">
+        <span class="h-[1px] flex-1 bg-gradient-to-r from-transparent to-[#7CC4F2]/40"></span>
+        <h2 class="font-brand-sub text-[11px] sm:text-xs text-[#7CC4F2] tracking-[0.22em] whitespace-nowrap">
+          EURE HOSTS
+        </h2>
+        <span class="h-[1px] flex-1 bg-gradient-to-l from-transparent to-[#7CC4F2]/40"></span>
+      </div>
+
+      <!-- Gruppenbild der drei Hosts (mit stilvollem Fallback für die Vorschau) -->
+      <div class="w-full max-w-[390px] mx-auto mb-6">
+        <!-- Drei Hosts nebeneinander: Christian, Sophia, Jonas (ausschließlich echte Foto-Dateien) -->
+        <div id="hosts-individual-grid" class="grid grid-cols-3 gap-2.5">
+          <!-- Host 1: Christian -->
+          <div class="team-card team-red host-card flex flex-col items-center justify-between p-2.5 rounded-2xl">
+            <div class="host-cutout-wrap mb-2">
+              <img
+                src="Chrsitan_4.png"
+                data-fallback-srcs='["Chrsitan_3.png","Chrsitan_2.png","Chrsitan.png","Christian.png","Hintergrund von „DSC09120_insta“ entfernt.png"]'
+                alt="Christian – NineSub9"
+                class="host-cutout-img js-host-portrait"
+              />
+            </div>
+            <span class="font-brand-hosts text-xs tracking-[0.1em] text-white">Christian</span>
+            <span class="text-[10px] font-semibold tracking-[0.16em] uppercase text-[#E61919] mt-0.5">NineSub9</span>
+          </div>
+
+          <!-- Host 2: Sophia -->
+          <div class="team-card host-card flex flex-col items-center justify-between p-2.5 rounded-2xl">
+            <div class="host-cutout-wrap mb-2">
+              <img
+                src="sophia_5.png"
+                data-fallback-srcs='["sophia_4.png","sophia_3.png","sophia_2.png","Sophia.png","Hintergrund von „IMG_5655“ entfernt.png"]'
+                alt="Sophia – TenSub10"
+                class="host-cutout-img js-host-portrait"
+              />
+            </div>
+            <span class="font-brand-hosts text-xs tracking-[0.1em] text-white">Sophia</span>
+            <span class="text-[10px] font-semibold tracking-[0.16em] uppercase text-[#7CC4F2] mt-0.5">TenSub10</span>
+          </div>
+
+          <!-- Host 3: Jonas -->
+          <div class="team-card team-red host-card flex flex-col items-center justify-between p-2.5 rounded-2xl">
+            <div class="host-cutout-wrap mb-2">
+              <img
+                src="Jonas_4.png"
+                data-fallback-srcs='["Jonas_3.png","Jonas_2.png","Jonas.png","Hintergrund von „DSC09179_insta (1)“ entfernt.png"]'
+                alt="Jonas – NineSub9"
+                class="host-cutout-img js-host-portrait"
+              />
+            </div>
+            <span class="font-brand-hosts text-xs tracking-[0.1em] text-white">Jonas</span>
+            <span class="text-[10px] font-semibold tracking-[0.16em] uppercase text-[#E61919] mt-0.5">NineSub9</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Podcast-Beschreibungstext in einem abgestimmten Glassmorphism-Kasten -->
+      <div class="team-card w-full max-w-[390px] mx-auto px-5 py-6 rounded-2xl space-y-4 text-center">
+        <p class="text-base sm:text-[17px] font-bold leading-snug text-white">
+          Triality – der Triathlon-Podcast
+        </p>
+
+        <p class="text-xs sm:text-sm font-normal leading-relaxed text-white/85">
+          Christian, Sophia und Jonas geben authentische und ungeschönte Einblicke in ihren Triathlon-Alltag zwischen Beruf, Familie und begrenzter Trainingszeit. Sie sprechen offen über ambitionierte Ziele, harte Trainingseinheiten, Rückschläge, mentale Herausforderungen und persönliche Learnings.
+        </p>
+
+        <div class="pt-1 space-y-1">
+          <p class="text-xs sm:text-sm font-bold leading-relaxed text-[#7CC4F2]">
+            Ehrlich, praxisnah und ohne Filter.
+          </p>
+          <p class="text-xs sm:text-sm font-bold leading-relaxed text-[#7CC4F2]">
+            Triality zeigt, was wirklich machbar ist, und motiviert dazu, die eigenen Grenzen zu verschieben.
+          </p>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- SCHLICHTER FOOTER OHNE BEARBEITUNGS-FUNKTION -->
@@ -487,6 +561,453 @@
       `;
       platformListEl.appendChild(a);
     });
+
+    /**
+     * ANIMIERTES HINTERGRUND-CANVAS: ORIGINALGETREUE TRIALITY-WELLENLINIEN
+     * Übernimmt die exakte, organische Linienführung der Originalvorlage (inklusive der
+     * charakteristischen Schleife oben rechts, der oberen & unteren Schwünge sowie dem freien
+     * Bereich hinter dem TRIALITY-Header) in NineSub9-Rot (#E61919) & Eisblau (#84C5F8)
+     * mit genau der ruhigen, flüssigen Bewegungsdynamik.
+     */
+    (function initTrialityOriginalWaves() {
+      const canvas = document.getElementById('trialityWaveCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      let width = 0;
+      let height = 0;
+      let dpr = 1;
+      let time = 0;
+      let lastFrame = 0;
+
+      const COLOR_ICE = '#84C5F8';
+      const COLOR_RED = '#E61919';
+
+      function buildWaveLine(cfg) {
+        return {
+          color: cfg.color,
+          lineWidth: cfg.lineWidth,
+          ampX: cfg.ampX,
+          ampY: cfg.ampY,
+          phase: cfg.phase,
+          speed: cfg.speed,
+          points: cfg.points.map((p, idx) => ({
+            nx: p[0],
+            ny: p[1],
+            theta: idx * 0.85
+          }))
+        };
+      }
+
+      // Exakte Linienführung nach Vorlage (etwas weniger Linien, jede in genau einer Volltonfarbe)
+      const ORIGINAL_LINES = [
+        // ============================================================
+        // OBERER BEREICH
+        // ============================================================
+        // 1. Oberste eisblaue Linie (von links oben im Bogen nach rechts oben)
+        buildWaveLine({
+          color: COLOR_ICE,
+          lineWidth: 1.65,
+          ampX: 7.5,
+          ampY: 6.5,
+          phase: 0.2,
+          speed: 0.50,
+          points: [
+            [-0.06, 0.11],
+            [0.14, 0.08],
+            [0.38, 0.17],
+            [0.64, 0.03],
+            [0.86, 0.01],
+            [1.06, 0.06]
+          ]
+        }),
+
+        // 2. Markante NineSub9-rote Hauptwelle oben (durchgehend einfarbig Rot)
+        buildWaveLine({
+          color: COLOR_RED,
+          lineWidth: 3.1,
+          ampX: 8.5,
+          ampY: 7.2,
+          phase: 0.9,
+          speed: 0.52,
+          points: [
+            [-0.06, 0.22],
+            [0.18, 0.13],
+            [0.42, 0.24],
+            [0.68, 0.08],
+            [0.92, 0.07],
+            [1.05, 0.11]
+          ]
+        }),
+
+        // 3. Eisblaue Linie mit großer Rechtskurve / Schleife auf der rechten Seite (durchgehend einfarbig Eisblau)
+        buildWaveLine({
+          color: COLOR_ICE,
+          lineWidth: 1.75,
+          ampX: 8.0,
+          ampY: 6.8,
+          phase: 1.6,
+          speed: 0.49,
+          points: [
+            [-0.05, 0.34],
+            [0.12, 0.22],
+            [0.36, 0.26],
+            [0.64, 0.20],
+            [0.93, 0.17],
+            [0.84, 0.22],
+            [0.70, 0.24],
+            [0.78, 0.29],
+            [1.06, 0.21]
+          ]
+        }),
+
+        // 4. Untere Linie der oberen Gruppe (durchgehend einfarbig Rot)
+        buildWaveLine({
+          color: COLOR_RED,
+          lineWidth: 2.35,
+          ampX: 7.8,
+          ampY: 6.5,
+          phase: 2.3,
+          speed: 0.53,
+          points: [
+            [-0.05, 0.43],
+            [0.24, 0.30],
+            [0.48, 0.36],
+            [0.72, 0.38],
+            [1.06, 0.30]
+          ]
+        }),
+
+        // ============================================================
+        // UNTERER BEREICH
+        // ============================================================
+        // 5. Obere feine eisblaue Welle unten links
+        buildWaveLine({
+          color: COLOR_ICE,
+          lineWidth: 1.5,
+          ampX: 7.5,
+          ampY: 6.2,
+          phase: 0.6,
+          speed: 0.50,
+          points: [
+            [-0.05, 0.62],
+            [0.16, 0.61],
+            [0.38, 0.71],
+            [0.62, 0.68],
+            [0.86, 0.62],
+            [1.06, 0.53]
+          ]
+        }),
+
+        // 6. Markante NineSub9-rote Doppelwelle unten (schwingt hoch bis rechts)
+        buildWaveLine({
+          color: COLOR_RED,
+          lineWidth: 3.15,
+          ampX: 8.5,
+          ampY: 7.2,
+          phase: 1.4,
+          speed: 0.52,
+          points: [
+            [-0.06, 0.68],
+            [0.18, 0.64],
+            [0.34, 0.79],
+            [0.64, 0.69],
+            [0.88, 0.59],
+            [1.06, 0.51]
+          ]
+        }),
+
+        // 7. Begleitende eisblaue Linie direkt darunter
+        buildWaveLine({
+          color: COLOR_ICE,
+          lineWidth: 1.75,
+          ampX: 8.0,
+          ampY: 6.6,
+          phase: 2.1,
+          speed: 0.51,
+          points: [
+            [-0.05, 0.75],
+            [0.14, 0.76],
+            [0.36, 0.84],
+            [0.66, 0.72],
+            [0.90, 0.64],
+            [1.06, 0.62]
+          ]
+        }),
+
+        // 8. Zweite NineSub9-rote Welle unten rechts -> nach links unten auslaufend (durchgehend einfarbig Rot)
+        buildWaveLine({
+          color: COLOR_RED,
+          lineWidth: 2.6,
+          ampX: 7.8,
+          ampY: 6.5,
+          phase: 2.9,
+          speed: 0.53,
+          points: [
+            [1.06, 0.71],
+            [0.82, 0.70],
+            [0.58, 0.81],
+            [0.32, 0.92],
+            [-0.06, 0.97]
+          ]
+        }),
+
+        // 9. Dezente rote Ausläufer-Linie links unten
+        buildWaveLine({
+          color: COLOR_RED,
+          lineWidth: 1.85,
+          ampX: 6.8,
+          ampY: 5.6,
+          phase: 3.6,
+          speed: 0.49,
+          points: [
+            [-0.05, 0.89],
+            [0.14, 0.87],
+            [0.30, 0.91],
+            [0.46, 0.96]
+          ]
+        })
+      ];
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function drawWaveLine(line, t) {
+        const w = line.speed;
+        const pts = line.points.map((pt) => {
+          const driftX = Math.sin(t * w + line.phase + pt.theta * 0.45) * line.ampX;
+          const driftY = Math.cos(t * (w * 0.92) + line.phase * 1.1 + pt.theta * 0.45) * line.ampY;
+
+          return {
+            x: pt.nx * width + driftX,
+            y: pt.ny * height + driftY
+          };
+        });
+
+        const n = pts.length;
+        if (n < 2) return;
+
+        ctx.save();
+        ctx.strokeStyle = line.color;
+        ctx.lineWidth = line.lineWidth;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        ctx.beginPath();
+        ctx.moveTo(pts[0].x, pts[0].y);
+
+        for (let i = 0; i < n - 1; i++) {
+          const p0 = pts[i === 0 ? i : i - 1];
+          const p1 = pts[i];
+          const p2 = pts[i + 1];
+          const p3 = pts[i + 2 < n ? i + 2 : i + 1];
+
+          const cp1x = p1.x + (p2.x - p0.x) / 6;
+          const cp1y = p1.y + (p2.y - p0.y) / 6;
+          const cp2x = p2.x - (p3.x - p1.x) / 6;
+          const cp2y = p2.y - (p3.y - p1.y) / 6;
+
+          ctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, p2.x, p2.y);
+        }
+
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function animate(timestamp) {
+        if (!lastFrame) lastFrame = timestamp;
+        const dt = Math.min(0.05, (timestamp - lastFrame) / 1000);
+        lastFrame = timestamp;
+        time += dt;
+
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = 0; i < ORIGINAL_LINES.length; i++) {
+          drawWaveLine(ORIGINAL_LINES[i], time);
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener('resize', resize, { passive: true });
+      resize();
+      requestAnimationFrame(animate);
+    })();
+
+    /**
+     * HOST-PORTRÄTS: Lädt direkt die echten PNG-Dateien aus dem Ordner (Chrsitan_4.png,
+     * sophia_5.png, Jonas_4.png) und entfernt automatisch helle Außenränder sowie
+     * überflüssigen Leerraum über dem Kopf – komplett ohne SVG-Piktogramme.
+     */
+    (function initHostPortraits() {
+      const imgs = document.querySelectorAll('.js-host-portrait');
+
+      function removeOuterWhiteBackground(sourceImg, targetImgEl) {
+        try {
+          const w = sourceImg.naturalWidth;
+          const h = sourceImg.naturalHeight;
+          if (!w || !h) return;
+
+          const workCanvas = document.createElement('canvas');
+          workCanvas.width = w;
+          workCanvas.height = h;
+          const wctx = workCanvas.getContext('2d', { willReadFrequently: true });
+          if (!wctx) return;
+
+          wctx.drawImage(sourceImg, 0, 0, w, h);
+          const imageData = wctx.getImageData(0, 0, w, h);
+          const data = imageData.data;
+
+          // Prüft, ob ein Pixel hell/weiß oder nahezu weiß ist
+          const isNearWhite = (idx) => {
+            const r = data[idx];
+            const g = data[idx + 1];
+            const b = data[idx + 2];
+            const a = data[idx + 3];
+            return a > 10 && r > 228 && g > 228 && b > 228;
+          };
+
+          const visited = new Uint8Array(w * h);
+          const queue = new Int32Array(w * h);
+          let head = 0;
+          let tail = 0;
+
+          const enqueueIfCandidate = (x, y) => {
+            if (x < 0 || x >= w || y < 0 || y >= h) return;
+            const pos = y * w + x;
+            if (visited[pos]) return;
+            visited[pos] = 1;
+            if (isNearWhite(pos * 4)) {
+              queue[tail++] = pos;
+            }
+          };
+
+          for (let x = 0; x < w; x++) {
+            enqueueIfCandidate(x, 0);
+            enqueueIfCandidate(x, h - 1);
+          }
+          for (let y = 0; y < h; y++) {
+            enqueueIfCandidate(0, y);
+            enqueueIfCandidate(w - 1, y);
+          }
+
+          while (head < tail) {
+            const pos = queue[head++];
+            const idx = pos * 4;
+            data[idx + 3] = 0;
+
+            const x = pos % w;
+            const y = (pos - x) / w;
+
+            enqueueIfCandidate(x + 1, y);
+            enqueueIfCandidate(x - 1, y);
+            enqueueIfCandidate(x, y + 1);
+            enqueueIfCandidate(x, y - 1);
+          }
+
+          for (let y = 1; y < h - 1; y++) {
+            for (let x = 1; x < w - 1; x++) {
+              const pos = y * w + x;
+              const idx = pos * 4;
+              if (data[idx + 3] === 0) continue;
+
+              const r = data[idx];
+              const g = data[idx + 1];
+              const b = data[idx + 2];
+              const brightness = (r + g + b) / 3;
+
+              if (brightness > 210) {
+                const touchesTransparent =
+                  data[((y - 1) * w + x) * 4 + 3] === 0 ||
+                  data[((y + 1) * w + x) * 4 + 3] === 0 ||
+                  data[(y * w + (x - 1)) * 4 + 3] === 0 ||
+                  data[(y * w + (x + 1)) * 4 + 3] === 0;
+
+                if (touchesTransparent) {
+                  const factor = Math.max(0, Math.min(1, (245 - brightness) / 35));
+                  data[idx + 3] = Math.round(data[idx + 3] * factor);
+                }
+              }
+            }
+          }
+
+          wctx.putImageData(imageData, 0, 0);
+
+          let minX = w, minY = h, maxX = 0, maxY = 0;
+          let hasOpaque = false;
+          for (let y = 0; y < h; y++) {
+            for (let x = 0; x < w; x++) {
+              if (data[(y * w + x) * 4 + 3] > 25) {
+                hasOpaque = true;
+                if (x < minX) minX = x;
+                if (x > maxX) maxX = x;
+                if (y < minY) minY = y;
+                if (y > maxY) maxY = y;
+              }
+            }
+          }
+
+          if (hasOpaque && maxX > minX && maxY > minY) {
+            const padX = Math.round((maxX - minX) * 0.06);
+            const padTop = Math.round((maxY - minY) * 0.05);
+            const cropX = Math.max(0, minX - padX);
+            const cropY = Math.max(0, minY - padTop);
+            const cropW = Math.min(w - cropX, maxX - minX + padX * 2);
+            const cropH = Math.min(h - cropY, maxY - cropY);
+
+            const trimCanvas = document.createElement('canvas');
+            trimCanvas.width = cropW;
+            trimCanvas.height = cropH;
+            const tctx = trimCanvas.getContext('2d');
+            if (tctx) {
+              tctx.drawImage(workCanvas, cropX, cropY, cropW, cropH, 0, 0, cropW, cropH);
+              targetImgEl.src = trimCanvas.toDataURL('image/png');
+              return;
+            }
+          }
+
+          targetImgEl.src = workCanvas.toDataURL('image/png');
+        } catch (err) {
+          targetImgEl.classList.add('is-local-fallback');
+        }
+      }
+
+      imgs.forEach((imgEl) => {
+        const fallbacks = (() => {
+          try {
+            return JSON.parse(imgEl.getAttribute('data-fallback-srcs') || '[]');
+          } catch (_) {
+            return [];
+          }
+        })();
+        let fallbackIdx = 0;
+
+        imgEl.addEventListener('error', () => {
+          if (fallbackIdx < fallbacks.length) {
+            imgEl.src = fallbacks[fallbackIdx++];
+          }
+        });
+
+        const handleLoaded = () => {
+          if (imgEl.dataset.processed === '1') return;
+          imgEl.dataset.processed = '1';
+          removeOuterWhiteBackground(imgEl, imgEl);
+        };
+
+        if (imgEl.complete && imgEl.naturalWidth > 0) {
+          handleLoaded();
+        } else {
+          imgEl.addEventListener('load', handleLoaded);
+        }
+      });
+    })();
   </script>
 </body>
 </html>
