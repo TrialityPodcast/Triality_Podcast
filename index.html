@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRIALITY – Der Podcast von 9SUB9 und 10SUB10</title>
+  <meta name="description" content="Höre TRIALITY – Der Podcast von 9SUB9 und 10SUB10 auf Spotify, Apple Podcasts, Deezer, Overcast, Pocket Casts und Amazon Music." />
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Exo 2 & Barlow für den markanten, dynamischen Kursiv-Look -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,600;0,700;1,700;1,800&family=Exo+2:ital,wght@1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-navy: #041526;
+      --bg-navy-deep: #020D18;
+      --accent-orange: #F24E1E;
+      --accent-ice: #7CC4F2;
+      --card-bg: rgba(9, 34, 56, 0.72);
+      --card-border: rgba(124, 196, 242, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg-navy);
+      background-image: radial-gradient(circle at 50% 16%, #092844 0%, #041526 58%, #020D18 100%);
+      color: #ffffff;
+      font-family: 'Barlow', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Branding-Typografie exakt nach Vorlage */
+    .font-brand-title {
+      font-family: 'Exo 2', sans-serif;
+      font-weight: 800;
+      font-style: italic;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .font-brand-sub {
+      font-family: 'Barlow', sans-serif;
+      font-weight: 700;
+      font-style: italic;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+    }
+
+    .font-brand-hosts {
+      font-family: 'Exo 2', sans-serif;
+      font-weight: 700;
+      font-style: italic;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    /* Sanfte Wellen-Animation im Hintergrund */
+    @keyframes waveFloatSlow {
+      0%, 100% {
+        transform: translateY(0px) scale(1.01);
+      }
+      50% {
+        transform: translateY(-8px) scale(1.025);
+      }
+    }
+
+    @keyframes waveFloatReverse {
+      0%, 100% {
+        transform: translateY(0px) scale(1.02);
+      }
+      50% {
+        transform: translateY(8px) scale(1.005);
+      }
+    }
+
+    .wave-top {
+      animation: waveFloatSlow 14s ease-in-out infinite;
+      transform-origin: center top;
+    }
+
+    .wave-bottom {
+      animation: waveFloatReverse 16s ease-in-out infinite;
+      transform-origin: center bottom;
+    }
+
+    /* Glassmorphism Plattform-Buttons im Plink-Stil */
+    .platform-btn {
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--card-border);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .platform-btn:hover {
+      transform: translateY(-2px) scale(1.01);
+      background: rgba(13, 47, 77, 0.88);
+      border-color: rgba(242, 78, 30, 0.6);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4), 0 0 18px rgba(242, 78, 30, 0.18);
+    }
+
+    .platform-btn:active {
+      transform: translateY(0px) scale(0.99);
+    }
+
+    .platform-btn .arrow-pill {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(124, 196, 242, 0.18);
+      transition: all 0.24s ease;
+    }
+
+    .platform-btn:hover .arrow-pill {
+      background: var(--accent-orange);
+      border-color: var(--accent-orange);
+      color: #ffffff;
+    }
+
+    /* Team-Karten Styling */
+    .team-card {
+      background: rgba(8, 30, 50, 0.65);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(124, 196, 242, 0.18);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .team-card:hover {
+      transform: translateY(-2px);
+      background: rgba(12, 43, 71, 0.86);
+      border-color: rgba(124, 196, 242, 0.45);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38), 0 0 16px rgba(124, 196, 242, 0.14);
+    }
+
+    .team-card.team-orange:hover {
+      border-color: rgba(242, 78, 30, 0.55);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38), 0 0 16px rgba(242, 78, 30, 0.16);
+    }
+
+    /* Einblend-Animation beim Laden */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-in {
+      opacity: 0;
+      animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+<body class="relative flex flex-col items-center justify-between min-h-screen px-4 py-8 sm:py-12 selection:bg-[#FF4D00] selection:text-white">
+
+  <!-- HINTERGRUND: Organische Wellenlinien (exakt im neuen TRIALITY-Look) -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
+    <!-- Obere Wellen -->
+    <svg class="wave-top absolute -top-6 left-0 w-full h-[46vh] min-h-[280px] opacity-90" viewBox="0 0 1200 500" preserveAspectRatio="none" fill="none">
+      <defs>
+        <linearGradient id="iceGradTop" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#84C5F8" stop-opacity="0.2" />
+          <stop offset="45%" stop-color="#84C5F8" stop-opacity="0.85" />
+          <stop offset="100%" stop-color="#84C5F8" stop-opacity="0.3" />
+        </linearGradient>
+        <linearGradient id="orangeGradTop" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#FF4D00" stop-opacity="0.35" />
+          <stop offset="50%" stop-color="#FF4D00" stop-opacity="0.95" />
+          <stop offset="100%" stop-color="#FF6E2E" stop-opacity="0.4" />
+        </linearGradient>
+      </defs>
+      <!-- Eisblaue Konturlinien -->
+      <path d="M-80,140 C120,40 280,240 480,120 C680,0 860,160 1280,40" stroke="url(#iceGradTop)" stroke-width="2" />
+      <path d="M-60,260 C160,120 340,340 560,210 C780,80 960,260 1260,150" stroke="url(#iceGradTop)" stroke-width="1.6" />
+      <path d="M-40,380 C180,240 420,420 680,280 C920,150 1080,310 1280,220" stroke="url(#iceGradTop)" stroke-width="1.2" opacity="0.7" />
+      <!-- Markante orangefarbene Konturlinien -->
+      <path d="M-80,340 C140,290 220,120 440,180 C660,240 720,40 980,90 C1140,120 1200,190 1280,160" stroke="url(#orangeGradTop)" stroke-width="3.2" stroke-linecap="round" />
+      <path d="M220,420 C380,310 540,430 760,310 C960,200 1080,290 1280,240" stroke="url(#orangeGradTop)" stroke-width="2.4" stroke-linecap="round" />
+    </svg>
+
+    <!-- Untere Wellen -->
+    <svg class="wave-bottom absolute -bottom-6 left-0 w-full h-[46vh] min-h-[280px] opacity-90" viewBox="0 0 1200 500" preserveAspectRatio="none" fill="none">
+      <defs>
+        <linearGradient id="iceGradBottom" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#84C5F8" stop-opacity="0.3" />
+          <stop offset="55%" stop-color="#84C5F8" stop-opacity="0.85" />
+          <stop offset="100%" stop-color="#84C5F8" stop-opacity="0.2" />
+        </linearGradient>
+        <linearGradient id="orangeGradBottom" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#FF6E2E" stop-opacity="0.45" />
+          <stop offset="50%" stop-color="#FF4D00" stop-opacity="0.95" />
+          <stop offset="100%" stop-color="#FF4D00" stop-opacity="0.3" />
+        </linearGradient>
+      </defs>
+      <!-- Eisblaue Konturlinien -->
+      <path d="M-80,180 C160,80 340,280 580,160 C820,40 1020,220 1280,110" stroke="url(#iceGradBottom)" stroke-width="1.6" />
+      <path d="M-60,330 C180,210 380,390 640,260 C900,130 1080,310 1280,220" stroke="url(#iceGradBottom)" stroke-width="2" />
+      <path d="M-40,460 C220,370 460,490 740,380 C980,280 1120,410 1280,350" stroke="url(#iceGradBottom)" stroke-width="2.2" />
+      <!-- Markante orangefarbene Konturlinien -->
+      <path d="M-80,260 C120,160 280,360 520,230 C760,100 940,270 1280,140" stroke="url(#orangeGradBottom)" stroke-width="3.2" stroke-linecap="round" />
+      <path d="M-60,420 C160,330 340,450 600,340 C860,230 1040,360 1280,290" stroke="url(#orangeGradBottom)" stroke-width="2.6" stroke-linecap="round" />
+    </svg>
+  </div>
+
+  <!-- HAUPTCONTAINER -->
+  <main class="relative z-10 w-full max-w-[440px] mx-auto flex flex-col items-center">
+    
+    <!-- BRANDING-HEADER: TRIALITY -->
+    <header class="w-full text-center mb-8 sm:mb-10 animate-in" style="animation-delay: 0.05s;">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#092238]/80 border border-[#7CC4F2]/25 text-[11px] font-semibold tracking-[0.2em] uppercase text-[#7CC4F2] mb-4 shadow-sm">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#F24E1E] animate-pulse"></span>
+        <span>Podcast Auswahl</span>
+      </div>
+
+      <h1 class="font-brand-title text-5xl sm:text-6xl text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)] select-none">
+        TRIALITY
+      </h1>
+
+      <div class="flex items-center justify-center gap-3 my-2.5 px-2">
+        <span class="h-[1.5px] w-8 sm:w-12 bg-white/80 rounded-full"></span>
+        <p class="font-brand-sub text-[10px] sm:text-xs text-white/95 whitespace-nowrap">
+          DER PODCAST VON
+        </p>
+        <span class="h-[1.5px] w-8 sm:w-12 bg-white/80 rounded-full"></span>
+      </div>
+
+      <p class="font-brand-hosts text-sm sm:text-base text-white/95">
+        9SUB9 UND 10SUB10
+      </p>
+    </header>
+
+    <!-- PLATTFORM-LISTE: Exakt die 6 gewählten Dienste in eurer Reihenfolge -->
+    <section id="platform-list" class="w-full flex flex-col gap-3" aria-label="Podcast Plattformen">
+      <!-- Wird dynamisch und fehlerfrei über JavaScript befüllt -->
+    </section>
+
+    <!-- TRENNLINIE & TEAM-BEREICH: Offizielle Logos für NineSub9 & TenSub10 -->
+    <section class="w-full mt-9 pt-7 border-t border-[#7CC4F2]/15 animate-in" style="animation-delay: 0.52s;" aria-label="Team Websites">
+      <div class="flex items-center justify-center gap-3 mb-4">
+        <span class="h-[1px] flex-1 bg-gradient-to-r from-transparent to-[#7CC4F2]/40"></span>
+        <h2 class="font-brand-sub text-[11px] sm:text-xs text-[#7CC4F2] tracking-[0.22em] whitespace-nowrap">
+          HIER ZUM TEAM
+        </h2>
+        <span class="h-[1px] flex-1 bg-gradient-to-l from-transparent to-[#7CC4F2]/40"></span>
+      </div>
+
+      <div class="grid grid-cols-1 min-[380px]:grid-cols-2 gap-3">
+        <!-- Team Card 1: Exaktes NINE SUB 9 Logo (nach neuer Bildvorlage) -->
+        <a
+          href="https://ninesub9.de"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Zur Webseite von NINE SUB 9"
+          class="team-card team-orange group flex items-center justify-center px-4 py-4 rounded-2xl no-underline min-h-[76px]"
+        >
+          <svg class="w-full max-w-[186px] h-10 transition-transform duration-200 group-hover:scale-[1.03]" viewBox="0 0 385 68" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="NINE SUB 9 Logo">
+            <defs>
+              <linearGradient id="ns9TopArc" x1="54" y1="14" x2="36" y2="46" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#E61919" />
+                <stop offset="52%" stop-color="#9A1118" />
+                <stop offset="100%" stop-color="#192335" />
+              </linearGradient>
+              <linearGradient id="ns9BottomArc" x1="36" y1="28" x2="14" y2="56" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#E61919" />
+                <stop offset="55%" stop-color="#9E0F15" />
+                <stop offset="100%" stop-color="#141E2E" />
+              </linearGradient>
+            </defs>
+
+            <!-- Original NineSub9 Emblem (exakt nach Vorlage) -->
+            <g>
+              <!-- Oberer Bogen: startet rechts abgerundet, geht nach links und unten in die Mitte -->
+              <path
+                d="M52 14H31C20.5 14 13 21 13 30.5C13 40 20.5 46.5 31 46.5H36.5"
+                stroke="url(#ns9TopArc)"
+                stroke-width="10.5"
+                stroke-linecap="round"
+              />
+              <!-- Dunkler Kreis innen oben -->
+              <circle cx="31" cy="30.2" r="5.3" fill="#0B1926" />
+              <!-- Unterer Bogen: startet rechts unter dem oberen Ende (eckig), geht nach unten links (eckig) -->
+              <path
+                d="M36.5 29.5H39.5C48.5 29.5 55 36 55 43.5C55 51 48.5 56.5 38.5 56.5H13"
+                stroke="url(#ns9BottomArc)"
+                stroke-width="10.5"
+                stroke-linecap="butt"
+              />
+            </g>
+
+            <!-- Original NINE SUB 9 Typografie -->
+            <text
+              x="70"
+              y="46"
+              fill="#FFFFFF"
+              font-family="'Barlow', 'Montserrat', 'Arial', sans-serif"
+              font-weight="800"
+              font-size="35"
+              letter-spacing="2.4"
+            >
+              NINE SUB 9
+            </text>
+          </svg>
+        </a>
+
+        <!-- Team Card 2: Exaktes TEN SUB 10 Logo (wie auf tensub10.de) -->
+        <a
+          href="https://tensub10.de"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Zur Webseite von TEN SUB 10"
+          class="team-card group flex items-center justify-center px-4 py-4 rounded-2xl no-underline min-h-[76px]"
+        >
+          <svg class="w-full max-w-[182px] h-11 transition-transform duration-200 group-hover:scale-[1.03]" viewBox="0 0 365 88" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TEN SUB 10 Logo">
+            <defs>
+              <linearGradient id="ts10TopArc" x1="86" y1="16" x2="34" y2="56" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#35A7E0" />
+                <stop offset="65%" stop-color="#58BBEB" />
+                <stop offset="100%" stop-color="#9BD8F5" />
+              </linearGradient>
+              <linearGradient id="ts10BottomArc" x1="56" y1="34" x2="20" y2="74" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#4EB5E8" />
+                <stop offset="55%" stop-color="#BAE5F9" />
+                <stop offset="100%" stop-color="#E2F4FD" />
+              </linearGradient>
+            </defs>
+
+            <!-- Original TenSub10 Emblem -->
+            <g>
+              <line
+                x1="19"
+                y1="30"
+                x2="30"
+                y2="18.5"
+                stroke="#35A7E0"
+                stroke-width="11.5"
+                stroke-linecap="round"
+              />
+              <path
+                d="M84 18.5H58.5C45 18.5 37 27 37 40V51.5"
+                stroke="url(#ts10TopArc)"
+                stroke-width="11.5"
+                stroke-linecap="round"
+              />
+              <path
+                d="M53.5 35H61C71.5 35 79 42.5 79 53.5C79 64.5 71.5 72 61 72H18"
+                stroke="url(#ts10BottomArc)"
+                stroke-width="11.5"
+                stroke-linecap="butt"
+              />
+            </g>
+
+            <!-- Gestapelter Text "TEN" / "SUB" -->
+            <text
+              x="101"
+              y="39"
+              fill="#35A7E0"
+              font-family="'Barlow', 'Montserrat', 'Arial', sans-serif"
+              font-weight="800"
+              font-size="32"
+              letter-spacing="1.6"
+            >
+              TEN
+            </text>
+            <text
+              x="101"
+              y="73"
+              fill="#35A7E0"
+              font-family="'Barlow', 'Montserrat', 'Arial', sans-serif"
+              font-weight="800"
+              font-size="32"
+              letter-spacing="1.6"
+            >
+              SUB
+            </text>
+
+            <!-- Große "10" -->
+            <text
+              x="182"
+              y="73"
+              fill="#35A7E0"
+              font-family="'Barlow', 'Montserrat', 'Arial', sans-serif"
+              font-weight="800"
+              font-size="78"
+              letter-spacing="-2.5"
+            >
+              10
+            </text>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- SCHLICHTER FOOTER OHNE BEARBEITUNGS-FUNKTION -->
+  <footer class="relative z-10 w-full max-w-[440px] mx-auto pt-8 pb-2 text-center text-[11px] text-[#7CC4F2]/45">
+    <span class="font-brand-hosts tracking-[0.2em] uppercase">TRIALITY &bull; 9SUB9 &amp; 10SUB10</span>
+  </footer>
+
+  <script>
+    /**
+     * FESTE KONFIGURATION DER 6 PODCAST-PLATTFORMEN (Read-Only für Besucher)
+     */
+    const PLATFORMS = [
+      {
+        id: 'spotify',
+        name: 'Spotify',
+        url: 'https://open.spotify.com/show/4vq2dmSwdH17sZv6wX1ASl',
+        color: '#1ED760',
+        icon: `<svg viewBox="0 0 24 24" class="w-6 h-6" fill="#041526"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424c-.18.295-.563.387-.857.207-2.35-1.434-5.305-1.76-8.786-.963-.335.077-.67-.133-.746-.469-.077-.336.132-.67.469-.746 3.809-.87 7.076-.496 9.713 1.115.293.18.386.563.207.856zm1.224-2.723c-.226.367-.706.482-1.072.257-2.687-1.652-6.785-2.131-9.965-1.166-.413.127-.848-.106-.973-.517-.125-.413.108-.848.52-.973 3.632-1.102 8.147-.568 11.234 1.328.366.226.48.707.256 1.071zm.105-2.835C14.692 8.95 9.375 8.775 6.297 9.71c-.493.15-1.016-.128-1.166-.62-.149-.493.129-1.016.621-1.166 3.532-1.073 9.404-.865 13.115 1.338.445.264.59.837.327 1.282-.264.444-.838.59-1.282.322z"/></svg>`
+      },
+      {
+        id: 'apple',
+        name: 'Apple Podcasts',
+        url: 'https://podcasts.apple.com/de/podcast/triality-der-podcast-von-ninesub9-und-tensub10/id1874216842',
+        color: 'linear-gradient(135deg, #F452FF 0%, #832BC1 100%)',
+        icon: `<svg viewBox="0 0 24 24" class="w-6 h-6" fill="#FFFFFF"><path d="M12 3a9 9 0 0 0-3.36 17.35c.07-.52.16-1.11.27-1.72A7.2 7.2 0 1 1 19.2 12a7.17 7.17 0 0 1-4.11 6.49c.11.61.2 1.2.27 1.72A9 9 0 0 0 12 3zm0 3.6a5.4 5.4 0 0 0-2.55 10.16c.14-.55.31-1.1.49-1.57a3.6 3.6 0 1 1 4.12 0c.18.47.35 1.02.49 1.57A5.4 5.4 0 0 0 12 6.6zm0 3.2a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4zm-1.45 5.65c-.38 0-.69.34-.63.72l.62 3.92c.06.38.39.66.77.66h1.38c.38 0 .71-.28.77-.66l.62-3.92c.06-.38-.25-.72-.63-.72h-2.9z"/></svg>`
+      },
+      {
+        id: 'deezer',
+        name: 'Deezer',
+        url: 'https://www.deezer.com/de/show/1003809171',
+        color: '#A238FF',
+        icon: `<svg viewBox="0 0 24 24" class="w-6 h-6" fill="#FFFFFF"><path d="M12 5.4c-1.4-2.1-4.3-2.5-6.1-.8-1.8 1.7-1.8 4.6 0 6.4L12 17.5l6.1-6.5c1.8-1.8 1.8-4.7 0-6.4-1.8-1.7-4.7-1.3-6.1.8z"/></svg>`
+      },
+      {
+        id: 'overcast',
+        name: 'Overcast',
+        url: 'https://overcast.fm/itunes1874216842',
+        color: '#FC7E0F',
+        icon: `<svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.2" fill="#FFFFFF"/><path d="M12 14.5L9.5 20h5L12 14.5z" fill="#FFFFFF"/><path d="M7.8 8.2a6 6 0 0 0 0 7.6"/><path d="M16.2 8.2a6 6 0 0 1 0 7.6"/><path d="M4.9 5.5a10 10 0 0 0 0 13"/><path d="M19.1 5.5a10 10 0 0 1 0 13"/></svg>`
+      },
+      {
+        id: 'pocketcasts',
+        name: 'Pocket Casts',
+        url: 'https://pca.st/itunes/1874216842',
+        color: '#F43E37',
+        icon: `<svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"><path d="M12 20a8 8 0 1 1 8-8"/><path d="M12 16.5a4.5 4.5 0 1 1 4.5-4.5"/></svg>`
+      },
+      {
+        id: 'amazon',
+        name: 'Amazon Music',
+        url: 'https://www.amazon.in/Triality-Podcast-von-NineSub9-TenSub10/dp/B0GNMH7S3K',
+        color: '#25D1DA',
+        icon: `<svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="#041526" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 14.5c4.5 3.2 10.5 3.2 15 0"/><path d="M17.5 13l2.2 1.3-.9 2.3"/></svg>`
+      }
+    ];
+
+    const platformListEl = document.getElementById('platform-list');
+
+    PLATFORMS.forEach((p, index) => {
+      const delay = (0.12 + index * 0.06).toFixed(2);
+      const a = document.createElement('a');
+      a.href = p.url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.className = 'platform-btn animate-in group flex items-center justify-between w-full px-4 py-3.5 rounded-2xl text-white no-underline';
+      a.style.animationDelay = `${delay}s`;
+
+      a.innerHTML = `
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 shadow-md" style="background: ${p.color};">
+            ${p.icon}
+          </div>
+          <span class="font-brand-hosts text-[15px] sm:text-base tracking-[0.08em] text-white">
+            ${p.name}
+          </span>
+        </div>
+        <span class="arrow-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold text-[#7CC4F2]">
+          <span>Anhören</span>
+          <svg class="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </span>
+      `;
+      platformListEl.appendChild(a);
+    });
+  </script>
+</body>
+</html>
