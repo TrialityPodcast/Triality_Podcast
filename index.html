@@ -127,6 +127,26 @@
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38), 0 0 16px rgba(230, 25, 25, 0.2);
     }
 
+    /* Aktiver Auswahlzustand der Host-Karten in Teamfarbe */
+    .host-card {
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .host-card.is-selected-ice {
+      background: rgba(12, 43, 71, 0.92);
+      border-color: #7CC4F2;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42), 0 0 20px rgba(124, 196, 242, 0.32);
+      transform: translateY(-2px);
+    }
+
+    .host-card.is-selected-red {
+      background: rgba(12, 43, 71, 0.92);
+      border-color: #E61919;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42), 0 0 20px rgba(230, 25, 25, 0.34);
+      transform: translateY(-2px);
+    }
+
     /* Freigestellte Host-Porträts */
     .host-cutout-wrap {
       position: relative;
@@ -423,7 +443,12 @@
         <!-- Drei Hosts nebeneinander: Christian, Sophia, Jonas (ausschließlich echte Foto-Dateien) -->
         <div id="hosts-individual-grid" class="grid grid-cols-3 gap-2.5">
           <!-- Host 1: Christian -->
-          <div class="team-card team-red host-card flex flex-col items-center justify-between p-2.5 rounded-2xl">
+          <button
+            type="button"
+            data-host="christian"
+            aria-pressed="false"
+            class="team-card team-red host-card flex flex-col items-center justify-between p-2.5 rounded-2xl text-center focus:outline-none"
+          >
             <div class="host-cutout-wrap mb-2">
               <img
                 src="Chrsitan.jpeg"
@@ -434,10 +459,15 @@
             </div>
             <span class="font-brand-hosts text-xs tracking-[0.1em] text-white">Christian</span>
             <span class="text-[10px] font-semibold tracking-[0.16em] uppercase text-[#E61919] mt-0.5">NineSub9</span>
-          </div>
+          </button>
 
           <!-- Host 2: Sophia -->
-          <div class="team-card host-card flex flex-col items-center justify-between p-2.5 rounded-2xl">
+          <button
+            type="button"
+            data-host="sophia"
+            aria-pressed="false"
+            class="team-card host-card flex flex-col items-center justify-between p-2.5 rounded-2xl text-center focus:outline-none"
+          >
             <div class="host-cutout-wrap mb-2">
               <img
                 src="Sophia.jpeg"
@@ -448,10 +478,15 @@
             </div>
             <span class="font-brand-hosts text-xs tracking-[0.1em] text-white">Sophia</span>
             <span class="text-[10px] font-semibold tracking-[0.16em] uppercase text-[#7CC4F2] mt-0.5">TenSub10</span>
-          </div>
+          </button>
 
           <!-- Host 3: Jonas -->
-          <div class="team-card team-red host-card flex flex-col items-center justify-between p-2.5 rounded-2xl">
+          <button
+            type="button"
+            data-host="jonas"
+            aria-pressed="false"
+            class="team-card team-red host-card flex flex-col items-center justify-between p-2.5 rounded-2xl text-center focus:outline-none"
+          >
             <div class="host-cutout-wrap mb-2">
               <img
                 src="Jonas.jpeg"
@@ -462,27 +497,67 @@
             </div>
             <span class="font-brand-hosts text-xs tracking-[0.1em] text-white">Jonas</span>
             <span class="text-[10px] font-semibold tracking-[0.16em] uppercase text-[#E61919] mt-0.5">NineSub9</span>
-          </div>
+          </button>
         </div>
       </div>
 
-      <!-- Podcast-Beschreibungstext in einem abgestimmten Glassmorphism-Kasten -->
-      <div class="team-card w-full max-w-[390px] mx-auto px-5 py-6 rounded-2xl space-y-4 text-center">
-        <p class="text-base sm:text-[17px] font-bold leading-snug text-white">
-          Triality – der Triathlon-Podcast
-        </p>
-
-        <p class="text-xs sm:text-sm font-normal leading-relaxed text-white/85">
-          Christian, Sophia und Jonas geben authentische und ungeschönte Einblicke in ihren Triathlon-Alltag zwischen Beruf, Familie und begrenzter Trainingszeit. Sie sprechen offen über ambitionierte Ziele, harte Trainingseinheiten, Rückschläge, mentale Herausforderungen und persönliche Learnings.
-        </p>
-
-        <div class="pt-1 space-y-1">
-          <p class="text-xs sm:text-sm font-bold leading-relaxed text-[#7CC4F2]">
-            Ehrlich, praxisnah und ohne Filter.
+      <!-- Podcast-Beschreibungstext & dynamischer Host-Steckbrief in einem Glassmorphism-Kasten -->
+      <div id="host-info-box" class="team-card w-full max-w-[390px] mx-auto px-5 py-6 rounded-2xl text-center transition-all duration-300">
+        <!-- Standardansicht: Allgemeiner Triality Podcast Text -->
+        <div id="podcast-default-content" class="space-y-4">
+          <p class="text-base sm:text-[17px] font-bold leading-snug text-white">
+            Triality – der Triathlon-Podcast
           </p>
-          <p class="text-xs sm:text-sm font-bold leading-relaxed text-[#7CC4F2]">
-            Triality zeigt, was wirklich machbar ist, und motiviert dazu, die eigenen Grenzen zu verschieben.
+
+          <p class="text-xs sm:text-sm font-normal leading-relaxed text-white/85">
+            Christian, Sophia und Jonas geben authentische und ungeschönte Einblicke in ihren Triathlon-Alltag zwischen Beruf, Familie und begrenzter Trainingszeit. Sie sprechen offen über ambitionierte Ziele, harte Trainingseinheiten, Rückschläge, mentale Herausforderungen und persönliche Learnings.
           </p>
+
+          <div class="pt-1 space-y-1">
+            <p class="text-xs sm:text-sm font-bold leading-relaxed text-[#7CC4F2]">
+              Ehrlich, praxisnah und ohne Filter.
+            </p>
+            <p class="text-xs sm:text-sm font-bold leading-relaxed text-[#7CC4F2]">
+              Triality zeigt, was wirklich machbar ist, und motiviert dazu, die eigenen Grenzen zu verschieben.
+            </p>
+          </div>
+
+          <p class="text-[11px] font-medium text-[#7CC4F2]/75 pt-1">
+            Tippe auf Christian, Sophia oder Jonas für mehr Infos
+          </p>
+        </div>
+
+        <!-- Dynamische Einzelansicht für den ausgewählten Host -->
+        <div id="host-bio-content" class="hidden space-y-4">
+          <p id="host-bio-title" class="text-base sm:text-[17px] font-bold leading-snug text-white"></p>
+
+          <p id="host-bio-text" class="text-xs sm:text-sm font-normal leading-relaxed text-white/90"></p>
+
+          <div class="pt-2 flex flex-col items-center gap-2.5">
+            <a
+              id="host-insta-link"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold tracking-wide text-white transition-all duration-200 hover:scale-[1.03] shadow-md no-underline"
+              style="background: linear-gradient(135deg, #F58529 0%, #DD2A7B 55%, #8134AF 100%);"
+            >
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+              <span id="host-insta-label">Auf Instagram folgen</span>
+            </a>
+
+            <button
+              type="button"
+              id="host-bio-reset"
+              class="text-[11px] font-semibold tracking-wider uppercase text-[#7CC4F2]/80 hover:text-white transition-colors py-1"
+            >
+              &larr; Zurück zu Triality
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -850,6 +925,105 @@
       window.addEventListener('resize', resize, { passive: true });
       resize();
       requestAnimationFrame(animate);
+    })();
+
+    /**
+     * INTERAKTIVE HOST-AUSWAHL: Zeigt beim Klick auf Christian, Sophia oder Jonas
+     * den persönlichen Steckbrief inkl. Instagram-Button unterhalb an.
+     */
+    (function initHostBioSwitcher() {
+      const HOST_DATA = {
+        sophia: {
+          title: 'Sophia ⚡️',
+          text: 'Ziel gesetzt? Dann wird’s durchgezogen. Selbst wenn der Kopf schon schneller ist als der Körper. Sophia bringt jede Menge Ehrgeiz, Energie und Wettkampfherz ins Team. Und wenn’s mal nicht nach Plan läuft, zeigt sie genauso viel Stärke: weitermachen, sich auf das Team verlassen und gemeinsam wieder nach vorne schauen. Schön, dass du bei Triality bist, Sophia!',
+          instagramUrl: 'https://www.instagram.com/sophialge/',
+          instagramHandle: '@sophialge',
+          theme: 'ice'
+        },
+        christian: {
+          title: 'Christian 🦍',
+          text: 'Am liebsten draußen unterwegs: beim Training, auf den Wegen im Allgäu oder bei einer Bergtour. Christian bringt nicht nur sportlichen Ehrgeiz mit, sondern auch Ruhe, Humor und ein feines Gespür für das, was im Team zählt. Ob Bestzeit, Trainingschaos oder einfach ein guter Moment zusammen, mit ihm wird aus Team schnell ein echtes Miteinander. Willkommen bei Triality, Christian!',
+          instagramUrl: 'https://www.instagram.com/_chrischtian_/',
+          instagramHandle: '@_chrischtian_',
+          theme: 'red'
+        },
+        jonas: {
+          title: 'Jonas 🚀',
+          text: 'Trainingsplan im Blick, Ziele im Kopf und am Rad gibt’s immer noch etwas zu optimieren: Jonas bringt jede Menge Drive und Begeisterung für den Sport mit. Er kann sich richtig in ein Ziel reinhängen und genauso laut mit dem Team mitfiebern. Bestzeiten freuen ihn, aber gemeinsam trainieren, sich gegenseitig pushen und Erlebnisse teilen gehört für ihn genauso dazu. Schön, dass du dabei bist, Jonas!',
+          instagramUrl: 'https://www.instagram.com/jonas.s.nmnn/',
+          instagramHandle: '@jonas.s.nmnn',
+          theme: 'red'
+        }
+      };
+
+      const cards = document.querySelectorAll('.host-card[data-host]');
+      const infoBox = document.getElementById('host-info-box');
+      const defaultContent = document.getElementById('podcast-default-content');
+      const bioContent = document.getElementById('host-bio-content');
+      const bioTitle = document.getElementById('host-bio-title');
+      const bioText = document.getElementById('host-bio-text');
+      const instaLink = document.getElementById('host-insta-link');
+      const instaLabel = document.getElementById('host-insta-label');
+      const resetBtn = document.getElementById('host-bio-reset');
+
+      if (!cards.length || !infoBox || !defaultContent || !bioContent) return;
+
+      let activeHostKey = null;
+
+      function selectHost(key) {
+        if (!key || activeHostKey === key) {
+          activeHostKey = null;
+          cards.forEach((card) => {
+            card.classList.remove('is-selected-ice', 'is-selected-red');
+            card.setAttribute('aria-pressed', 'false');
+          });
+          infoBox.style.borderColor = '';
+          infoBox.style.boxShadow = '';
+          bioContent.classList.add('hidden');
+          defaultContent.classList.remove('hidden');
+          return;
+        }
+
+        const data = HOST_DATA[key];
+        if (!data) return;
+
+        activeHostKey = key;
+
+        cards.forEach((card) => {
+          const isMatch = card.getAttribute('data-host') === key;
+          card.classList.remove('is-selected-ice', 'is-selected-red');
+          card.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+          if (isMatch) {
+            card.classList.add(data.theme === 'red' ? 'is-selected-red' : 'is-selected-ice');
+          }
+        });
+
+        bioTitle.textContent = data.title;
+        bioText.textContent = data.text;
+        instaLink.href = data.instagramUrl;
+        instaLabel.textContent = `Instagram (${data.instagramHandle})`;
+
+        if (data.theme === 'red') {
+          infoBox.style.borderColor = 'rgba(230, 25, 25, 0.55)';
+          infoBox.style.boxShadow = '0 12px 28px rgba(0, 0, 0, 0.38), 0 0 18px rgba(230, 25, 25, 0.18)';
+        } else {
+          infoBox.style.borderColor = 'rgba(124, 196, 242, 0.55)';
+          infoBox.style.boxShadow = '0 12px 28px rgba(0, 0, 0, 0.38), 0 0 18px rgba(124, 196, 242, 0.18)';
+        }
+
+        defaultContent.classList.add('hidden');
+        bioContent.classList.remove('hidden');
+      }
+
+      cards.forEach((card) => {
+        card.addEventListener('click', () => {
+          selectHost(card.getAttribute('data-host'));
+        });
+      });
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => selectHost(null));
+      }
     })();
 
     /**
